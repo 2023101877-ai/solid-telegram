@@ -1,0 +1,1046 @@
+```html
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Портфолио учителя английского языка | Новохацкая Софья Константиновна</title>
+    <!-- Подключение Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Подключение шрифта Inter и Playfair Display для академических заголовков -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    <!-- Иконки Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0f7ff',
+                            100: '#e0effe',
+                            500: '#2563eb',
+                            600: '#1d4ed8',
+                            700: '#1e40af',
+                            800: '#1e3a8a',
+                            900: '#0f172a',
+                        },
+                        accent: {
+                            50: '#fffbeb',
+                            100: '#fef3c7',
+                            500: '#d97706',
+                            600: '#b45309',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Плавные стили и эффекты для редактируемого контента */
+        body {
+            background-color: #f8fafc;
+            color: #1e293b;
+        }
+        .edit-mode [data-editable="true"] {
+            outline: 2px dashed #3b82f6;
+            outline-offset: 4px;
+            border-radius: 6px;
+            background-color: rgba(239, 246, 255, 0.7);
+            cursor: text;
+            transition: all 0.2s ease;
+        }
+        .edit-mode [data-editable="true"]:focus {
+            outline: 2px solid #2563eb;
+            background-color: #ffffff;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.15);
+        }
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .card-hover {
+            transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.12);
+        }
+        /* Анимация переворота карточки Quizlet-демо */
+        .perspective {
+            perspective: 1000px;
+        }
+        .preserve-3d {
+            transform-style: preserve-3d;
+            transition: transform 0.6s;
+        }
+        .backface-hidden {
+            backface-visibility: hidden;
+        }
+        .rotate-y-180 {
+            transform: rotateY(180deg);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-brand-600 selection:text-white">
+
+    <!-- Уведомление (вместо alert) -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-slate-900 text-white px-5 py-3.5 rounded-xl shadow-xl flex items-center gap-3 border border-slate-700">
+            <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-400 shrink-0"></i>
+            <span id="toast-message" class="text-sm font-medium">Изменения сохранены в браузере</span>
+        </div>
+    </div>
+
+    <!-- Навигационная панель -->
+    <header class="fixed top-0 inset-x-0 z-40 glass-nav border-b border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 md:h-20">
+                <!-- Логотип / Инициалы -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-700 to-brand-900 text-white flex items-center justify-center font-serif font-bold text-lg shadow-sm group-hover:scale-105 transition-transform">
+                        СН
+                    </div>
+                    <div class="hidden sm:block">
+                        <p class="text-sm font-bold text-slate-900 leading-tight">Новохацкая С. К.</p>
+                        <p class="text-xs text-slate-500">English Teacher • Portfolio</p>
+                    </div>
+                </a>
+
+                <!-- Десктопное меню -->
+                <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-600">
+                    <a href="#about" class="hover:text-brand-600 transition-colors">О себе</a>
+                    <a href="#achievements" class="hover:text-brand-600 transition-colors">Достижения</a>
+                    <a href="#methods" class="hover:text-brand-600 transition-colors">Новаторские методики</a>
+                    <a href="#platforms" class="hover:text-brand-600 transition-colors">Цифровые платформы</a>
+                    <a href="#perspectives" class="hover:text-brand-600 transition-colors">Перспективы</a>
+                    <a href="#contacts" class="hover:text-brand-600 transition-colors">Контакты</a>
+                </nav>
+
+                <!-- Кнопка режима редактирования и мобильное меню -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <button id="toggle-edit-btn" onclick="toggleEditMode()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-brand-50 text-brand-700 hover:bg-brand-100 border border-brand-200 transition-all shadow-sm" title="Позволяет редактировать любой текст на странице">
+                        <i data-lucide="edit-3" class="w-4 h-4"></i>
+                        <span id="edit-btn-text">Режим правки</span>
+                    </button>
+                    <button id="reset-data-btn" onclick="resetEdits()" class="hidden p-2 rounded-xl text-slate-500 hover:text-rose-600 hover:bg-rose-50 transition-colors" title="Сбросить правки к исходным">
+                        <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                    </button>
+                    <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-xl text-slate-600 hover:bg-slate-100">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Мобильное выпадающее меню -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-5 space-y-2 shadow-lg">
+            <a href="#about" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-700">О себе и образовании</a>
+            <a href="#achievements" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-700">Достижения и заслуги</a>
+            <a href="#methods" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-700">Новаторские методики</a>
+            <a href="#platforms" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-700">Цифровые платформы</a>
+            <a href="#perspectives" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-700">Перспективы развития</a>
+            <a href="#contacts" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-700">Контакты</a>
+        </div>
+    </header>
+
+    <!-- Инфо-баннер при активном режиме редактирования -->
+    <div id="edit-banner" class="hidden fixed top-16 md:top-20 inset-x-0 z-30 bg-brand-700 text-white text-xs sm:text-sm py-2 px-4 text-center shadow-md">
+        <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-center gap-2">
+            <span class="font-medium">✏️ Режим редактирования включён:</span>
+            <span>нажмите на любой текст с пунктирной рамкой, чтобы изменить его. Изменения сохраняются автоматически.</span>
+        </div>
+    </div>
+
+    <!-- HERO-СЕКЦИЯ -->
+    <section class="relative pt-28 pb-16 md:pt-36 md:pb-24 overflow-hidden bg-gradient-to-br from-slate-900 via-brand-900 to-slate-900 text-white">
+        <!-- Декоративные фоновые элементы -->
+        <div class="absolute inset-0 opacity-10 pointer-events-none">
+            <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <pattern id="grid-pattern" width="40" height="40" patternUnits="userSpaceOnUse">
+                        <path d="M 40 0 L 0 0 0 40" fill="none" stroke="white" stroke-width="1"/>
+                    </pattern>
+                </defs>
+                <rect width="100%" height="100%" fill="url(#grid-pattern)" />
+            </svg>
+        </div>
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-brand-500 rounded-full mix-blend-multiply filter blur-3xl opacity-25 pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-24 w-96 h-96 bg-amber-500 rounded-full mix-blend-multiply filter blur-3xl opacity-15 pointer-events-none"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                <!-- Текстовая колонка -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-amber-300 text-xs sm:text-sm font-medium backdrop-blur-sm">
+                        <i data-lucide="sparkles" class="w-4 h-4"></i>
+                        <span>Электронное педагогическое портфолио</span>
+                    </div>
+
+                    <h1 data-editable="true" class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-tight text-white">
+                        Новохацкая Софья Константиновна
+                    </h1>
+
+                    <p data-editable="true" class="text-lg sm:text-xl text-brand-100 font-medium">
+                        Учитель английского языка • МБОУ «СОШ № 49 имени Героев-даманцев» г. Хабаровска
+                    </p>
+
+                    <blockquote class="border-l-4 border-amber-400 pl-4 py-1 text-slate-300 italic text-sm sm:text-base max-w-2xl">
+                        <span data-editable="true">«Современный урок иностранного языка — это пространство живого общения, цифровых открытий и уверенности каждого ученика в своих силах».</span>
+                        <span class="block not-italic text-xs text-amber-300/90 mt-1 font-medium">— Teaching is the art of assisted discovery</span>
+                    </blockquote>
+
+                    <!-- Быстрые теги-факты -->
+                    <div class="flex flex-wrap gap-3 pt-2">
+                        <div class="flex items-center gap-2 bg-white/10 px-3.5 py-2 rounded-xl text-xs sm:text-sm text-slate-200 border border-white/10">
+                            <i data-lucide="graduation-cap" class="w-4 h-4 text-amber-400 shrink-0"></i>
+                            <span data-editable="true">ТОГУ (Тихоокеанский государственный университет)</span>
+                        </div>
+                        <div class="flex items-center gap-2 bg-white/10 px-3.5 py-2 rounded-xl text-xs sm:text-sm text-slate-200 border border-white/10">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+                            <span data-editable="true">г. Хабаровск, Школа № 49 им. Героев-даманцев</span>
+                        </div>
+                    </div>
+
+                    <!-- Кнопки действий -->
+                    <div class="flex flex-wrap items-center gap-4 pt-3">
+                        <a href="#platforms" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-semibold text-sm transition-all shadow-lg shadow-amber-500/20">
+                            <i data-lucide="laptop" class="w-4 h-4"></i>
+                            <span>Цифровые платформы</span>
+                        </a>
+                        <a href="#achievements" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 text-white font-medium text-sm border border-white/20 transition-all">
+                            <i data-lucide="award" class="w-4 h-4"></i>
+                            <span>Достижения и заслуги</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Правая колонка: Визуальная карточка педагога -->
+                <div class="lg:col-span-5">
+                    <div class="relative bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-6 sm:p-8 shadow-2xl">
+                        <!-- Стилизованный академический аватар / иллюстрация -->
+                        <div class="flex flex-col items-center text-center">
+                            <div class="relative w-32 h-32 sm:w-36 sm:h-36 rounded-2xl bg-gradient-to-tr from-brand-600 via-indigo-500 to-amber-400 p-1 shadow-xl mb-5">
+                                <div class="w-full h-full rounded-xl bg-slate-900 flex flex-col items-center justify-center relative overflow-hidden">
+                                    <!-- SVG-иллюстрация преподавателя / глобуса и книги -->
+                                    <svg class="w-20 h-20 text-brand-200" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <circle cx="32" cy="22" r="10" stroke="currentColor" stroke-width="2.5" fill="rgba(59,130,246,0.2)"/>
+                                        <path d="M16 52C16 42.0589 23.1634 36 32 36C40.8366 36 48 42.0589 48 52" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                                        <path d="M22 14L32 9L42 14L32 19L22 14Z" fill="#fbbf24"/>
+                                        <path d="M40 15V21" stroke="#fbbf24" stroke-width="2" stroke-linecap="round"/>
+                                    </svg>
+                                    <span class="text-[11px] font-semibold tracking-wider uppercase text-amber-300 mt-1">English Educator</span>
+                                </div>
+                            </div>
+
+                            <h2 class="text-lg font-bold text-white">Визитная карточка педагога</h2>
+                            <p class="text-xs text-slate-300 mt-1">Инновации • Коммуникация • Цифровая дидактика</p>
+
+                            <div class="w-full grid grid-cols-3 gap-3 mt-6 pt-6 border-t border-white/15 text-center">
+                                <div class="bg-white/5 rounded-xl p-3">
+                                    <p class="text-xl sm:text-2xl font-bold text-amber-400">6+</p>
+                                    <p class="text-[11px] text-slate-300 mt-0.5">Цифровых платформ</p>
+                                </div>
+                                <div class="bg-white/5 rounded-xl p-3">
+                                    <p class="text-xl sm:text-2xl font-bold text-emerald-400">100%</p>
+                                    <p class="text-[11px] text-slate-300 mt-0.5">Интерактив на уроке</p>
+                                </div>
+                                <div class="bg-white/5 rounded-xl p-3">
+                                    <p class="text-xl sm:text-2xl font-bold text-sky-400">2–11</p>
+                                    <p class="text-[11px] text-slate-300 mt-0.5">Классы обучения</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- РАЗДЕЛ 1: О СЕБЕ И ОБРАЗОВАНИИ -->
+    <section id="about" class="py-16 md:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-12">
+            <span class="text-xs font-bold uppercase tracking-wider text-brand-600 bg-brand-50 px-3 py-1 rounded-full">Личные данные и квалификация</span>
+            <h2 class="font-serif text-2xl sm:text-3xl md:text-4xl font-bold text-slate-900 mt-3">О себе, образовании и педагогической деятельности</h2>
+            <p class="text-slate-600 mt-3 text-sm sm:text-base leading-relaxed">
+                Сочетаю классическую академическую базу университетского образования с современными цифровыми образовательными технологиями для формирования устойчивой языковой компетенции школьников.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Карточка 1: Место работы -->
+            <div class="bg-white rounded-2xl p-6 sm:p-7 border border-slate-200/80 shadow-sm card-hover">
+                <div class="w-12 h-12 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center mb-5">
+                    <i data-lucide="school" class="w-6 h-6"></i>
+                </div>
+                <h3 class="text-lg font-bold text-slate-900 mb-2">Место работы</h3>
+                <p data-editable="true" class="text-sm font-semibold text-brand-700 mb-2">
+                    МБОУ «Средняя общеобразовательная школа № 49 имени Героев-даманцев» г. Хабаровска
+                </p>
+                <p data-editable="true" class="text-sm text-slate-600 leading-relaxed">
+                    Учитель английского языка. Проведение уроков в общеобразовательных и профильных классах, организация внеурочной деятельности и языковых викторин.
+                </p>
+            </div>
+
+            <!-- Карточка 2: Образование -->
+            <div class="bg-white rounded-2xl p-6 sm:p-7 border border-slate-200/80 shadow-sm card-hover">
+                <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center mb-5">
+                    <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+                </div>
+                <h3 class="text-lg font-bold text-slate-900 mb-2">Образование</h3>
+                <p data-editable="true" class="text-sm font-semibold text-amber-700 mb-2">
+                    Тихоокеанский государственный университет (ТОГУ)
+                </p>
+                <p data-editable="true" class="text-sm text-slate-600 leading-relaxed">
+                    Направление подготовки: «Педагогическое образование» (профиль: Иностранный язык / Английский язык). Углублённое изучение методики преподавания и ИКТ в образовании.
+                </p>
+            </div>
+
+            <!-- Карточка 3: Ключевые компетенции -->
+            <div class="bg-white rounded-2xl p-6 sm:p-7 border border-slate-200/80 shadow-sm card-hover">
+                <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-5">
+                    <i data-lucide="globe" class="w-6 h-6"></i>
+                </div>
+                <h3 class="text-lg font-bold text-slate-900 mb-2">Профессиональный фокус</h3>
+                <p data-editable="true" class="text-sm font-semibold text-emerald-700 mb-2">
+                    Цифровая лингводидактика и ФГОС
+                </p>
+                <p data-editable="true" class="text-sm text-slate-600 leading-relaxed">
+                    Проектирование уроков в соответствии с требованиями обновлённых ФГОС, развитие функциональной грамотности, подготовка учащихся к ВПР, ОГЭ и олимпиадам.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- РАЗДЕЛ 2: ДОСТИЖЕНИЯ И ЗАСЛУГИ -->
+    <section id="achievements" class="py-16 md:py-24 bg-white border-y border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+                <div class="max-w-2xl">
+                    <span class="text-xs font-bold uppercase tracking-wider text-amber-700 bg-amber-50 px-3 py-1 rounded-full">Результаты работы</span>
+                    <h2 class="font-serif text-2xl sm:text-3xl md:text-4xl font-bold text-slate-900 mt-3">Профессиональные достижения и заслуги</h2>
+                    <p class="text-slate-600 mt-3 text-sm sm:text-base">
+                        Копилка методических успехов, участия в научно-практических конференциях и результатов учеников.
+                    </p>
+                </div>
+                <div class="text-xs text-slate-500 bg-slate-100 px-3.5 py-2 rounded-xl flex items-center gap-2 self-start md:self-auto">
+                    <i data-lucide="info" class="w-4 h-4 text-brand-600 shrink-0"></i>
+                    <span>Совет: включите «Режим правки» вверху, чтобы изменить любой пункт</span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Достижение 1 -->
+                <div class="flex gap-4 p-6 rounded-2xl bg-slate-50 border border-slate-200/70 card-hover">
+                    <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+                        <i data-lucide="trophy" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs font-semibold text-amber-700 uppercase tracking-wide">Конкурс методических разработок</span>
+                        <h3 data-editable="true" class="text-base sm:text-lg font-bold text-slate-900 mt-1">
+                            Призёр конкурса педагогических идей «Цифровой урок иностранного языка»
+                        </h3>
+                        <p data-editable="true" class="text-sm text-slate-600 mt-2 leading-relaxed">
+                            Представлена серия интерактивных технологических карт уроков английского языка с применением игровых веб-сервисов для 5–7 классов.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Достижение 2 -->
+                <div class="flex gap-4 p-6 rounded-2xl bg-slate-50 border border-slate-200/70 card-hover">
+                    <div class="w-12 h-12 rounded-xl bg-brand-100 text-brand-700 flex items-center justify-center shrink-0">
+                        <i data-lucide="book-open-check" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs font-semibold text-brand-700 uppercase tracking-wide">Научно-исследовательская деятельность • ТОГУ</span>
+                        <h3 data-editable="true" class="text-base sm:text-lg font-bold text-slate-900 mt-1">
+                            Участник научно-практической конференции студентов и молодых учёных ТОГУ
+                        </h3>
+                        <p data-editable="true" class="text-sm text-slate-600 mt-2 leading-relaxed">
+                            Выступление с докладом и публикация тезисов по теме «Геймификация и интерактивные платформы как средство повышения мотивации к изучению английского языка».
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Достижение 3 -->
+                <div class="flex gap-4 p-6 rounded-2xl bg-slate-50 border border-slate-200/70 card-hover">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+                        <i data-lucide="users" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs font-semibold text-emerald-700 uppercase tracking-wide">Достижения обучающихся • МБОУ СОШ № 49</span>
+                        <h3 data-editable="true" class="text-base sm:text-lg font-bold text-slate-900 mt-1">
+                            Подготовка призёров школьного и муниципального этапов ВсОШ
+                        </h3>
+                        <p data-editable="true" class="text-sm text-slate-600 mt-2 leading-relaxed">
+                            Ученики МБОУ СОШ № 49 им. Героев-даманцев успешно выступили на олимпиадах по английскому языку и краевом дистанционном фонетическом конкурсе.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Достижение 4 -->
+                <div class="flex gap-4 p-6 rounded-2xl bg-slate-50 border border-slate-200/70 card-hover">
+                    <div class="w-12 h-12 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center shrink-0">
+                        <i data-lucide="award" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs font-semibold text-indigo-700 uppercase tracking-wide">Благодарности и повышение квалификации</span>
+                        <h3 data-editable="true" class="text-base sm:text-lg font-bold text-slate-900 mt-1">
+                            Благодарственное письмо администрации МБОУ СОШ № 49 г. Хабаровска
+                        </h3>
+                        <p data-editable="true" class="text-sm text-slate-600 mt-2 leading-relaxed">
+                            За активное внедрение цифровых образовательных ресурсов в учебный процесс, организацию Недели иностранных языков и открытых уроков для коллег.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- РАЗДЕЛ 3: НОВАТОРСКИЕ МЕТОДИКИ ПРЕПОДАВАНИЯ -->
+    <section id="methods" class="py-16 md:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-12">
+            <span class="text-xs font-bold uppercase tracking-wider text-brand-600 bg-brand-50 px-3 py-1 rounded-full">Современная дидактика</span>
+            <h2 class="font-serif text-2xl sm:text-3xl md:text-4xl font-bold text-slate-900 mt-3">Новаторские методики преподавания</h2>
+            <p class="text-slate-600 mt-3 text-sm sm:text-base">
+                В своей педагогической практике я интегрирую передовые образовательные технологии, которые превращают изучение английского языка из заучивания правил в увлекательный исследовательский процесс.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Методика 1 -->
+            <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm flex flex-col justify-between card-hover">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="px-2.5 py-1 rounded-lg bg-purple-50 text-purple-700 text-xs font-bold">Gamification</span>
+                        <i data-lucide="gamepad-2" class="w-5 h-5 text-purple-600"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">Геймификация обучения</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Использование игровых элементов (баллы, рейтинги, командные квесты, уровни сложности) для снятия языкового барьера и повышения внутренней мотивации.
+                    </p>
+                </div>
+                <div class="mt-5 pt-4 border-t border-slate-100 text-xs font-medium text-slate-500">
+                    Инструменты: Wordwall, Quizlet Live
+                </div>
+            </div>
+
+            <!-- Методика 2 -->
+            <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm flex flex-col justify-between card-hover">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="px-2.5 py-1 rounded-lg bg-sky-50 text-sky-700 text-xs font-bold">Flipped Classroom</span>
+                        <i data-lucide="refresh-cw" class="w-5 h-5 text-sky-600"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">Перевёрнутый класс</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Знакомство с новой лексикой и грамматическими правилами дома через интерактивные карточки и видео, а 80% времени урока посвящается живой разговорной практике.
+                    </p>
+                </div>
+                <div class="mt-5 pt-4 border-t border-slate-100 text-xs font-medium text-slate-500">
+                    Инструменты: Quizlet, Edpuzzle
+                </div>
+            </div>
+
+            <!-- Методика 3 -->
+            <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm flex flex-col justify-between card-hover">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 text-xs font-bold">Microlearning</span>
+                        <i data-lucide="layers" class="w-5 h-5 text-emerald-600"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">Микрообучение и интервалы</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Подача учебного материала короткими структурированными блоками (5–7 минут) с алгоритмом интервального повторения для перевода слов в долговременную память.
+                    </p>
+                </div>
+                <div class="mt-5 pt-4 border-t border-slate-100 text-xs font-medium text-slate-500">
+                    Инструменты: LearningApps, Взнания
+                </div>
+            </div>
+
+            <!-- Методика 4 -->
+            <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm flex flex-col justify-between card-hover">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-700 text-xs font-bold">Project-Based</span>
+                        <i data-lucide="layout-grid" class="w-5 h-5 text-amber-600"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">Цифровой проектный метод</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Совместное создание ментальных карт (Mind Maps), страноведческих путеводителей и презентаций в реальном времени на виртуальных онлайн-досках.
+                    </p>
+                </div>
+                <div class="mt-5 pt-4 border-t border-slate-100 text-xs font-medium text-slate-500">
+                    Инструменты: Miro, Padlet
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- РАЗДЕЛ 4: ЦИФРОВЫЕ ОБРАЗОВАТЕЛЬНЫЕ РЕСУРСЫ И ПЛАТФОРМЫ -->
+    <section id="platforms" class="py-16 md:py-24 bg-slate-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+                <div class="max-w-2xl">
+                    <span class="text-xs font-bold uppercase tracking-wider text-amber-300 bg-white/10 px-3 py-1 rounded-full">Обзор и практика семестра</span>
+                    <h2 class="font-serif text-2xl sm:text-3xl md:text-4xl font-bold text-white mt-3">Цифровые образовательные платформы</h2>
+                    <p class="text-slate-300 mt-3 text-sm sm:text-base">
+                        Ресурсы и платформы, исследованные и апробированные для создания интерактивных упражнений, тренировки лексики, грамматики и аудирования на уроках английского языка.
+                    </p>
+                </div>
+
+                <!-- Фильтры платформ -->
+                <div class="flex flex-wrap gap-2" id="platform-filters">
+                    <button onclick="filterPlatforms('all')" class="filter-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-brand-600 text-white transition-all" data-filter="all">Все платформы</button>
+                    <button onclick="filterPlatforms('vocab')" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white/10 text-slate-300 hover:bg-white/20 transition-all" data-filter="vocab">Лексика</button>
+                    <button onclick="filterPlatforms('grammar')" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white/10 text-slate-300 hover:bg-white/20 transition-all" data-filter="grammar">Грамматика и игры</button>
+                    <button onclick="filterPlatforms('collab')" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white/10 text-slate-300 hover:bg-white/20 transition-all" data-filter="collab">Видео и доски</button>
+                </div>
+            </div>
+
+            <!-- Сетка карточек платформ -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="platforms-grid">
+                <!-- 1. Quizlet -->
+                <div class="platform-card bg-slate-800/80 border border-slate-700/80 rounded-2xl p-6 flex flex-col justify-between card-hover" data-category="vocab">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-11 h-11 rounded-xl bg-indigo-500/20 border border-indigo-400/30 text-indigo-300 flex items-center justify-center font-bold text-lg">Q</div>
+                                <div>
+                                    <h3 class="text-lg font-bold text-white">Quizlet</h3>
+                                    <span class="text-xs text-indigo-300">Флеш-карточки и Quizlet Live</span>
+                                </div>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-md bg-indigo-500/20 text-indigo-200 text-[11px] font-medium">Лексика</span>
+                        </div>
+                        <p class="text-sm text-slate-300 leading-relaxed mb-4">
+                            Платформа для создания интерактивных модулей с озвучкой носителями языка. Используется для заучивания новой лексики, идиом и фразовых глаголов.
+                        </p>
+                        <div class="bg-slate-900/60 rounded-xl p-3.5 text-xs text-slate-300 space-y-1.5 border border-slate-700/50">
+                            <p class="font-semibold text-amber-300">Методическое применение:</p>
+                            <p>• Режим «Заучивание» для домашней подготовки.</p>
+                            <p>• Командная игра <strong>Quizlet Live</strong> в конце урока для закрепления темы.</p>
+                        </div>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-slate-700/60 flex items-center justify-between text-xs">
+                        <span class="text-slate-400">Этап: Введение и закрепление</span>
+                        <a href="https://quizlet.com" target="_blank" rel="noopener noreferrer" class="text-amber-400 hover:text-amber-300 font-semibold inline-flex items-center gap-1">
+                            Перейти <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 2. LearningApps.org -->
+                <div class="platform-card bg-slate-800/80 border border-slate-700/80 rounded-2xl p-6 flex flex-col justify-between card-hover" data-category="grammar vocab">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-11 h-11 rounded-xl bg-rose-500/20 border border-rose-400/30 text-rose-300 flex items-center justify-center font-bold text-lg">LA</div>
+                                <div>
+                                    <h3 class="text-lg font-bold text-white">LearningApps.org</h3>
+                                    <span class="text-xs text-rose-300">Интерактивные модули</span>
+                                </div>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-md bg-rose-500/20 text-rose-200 text-[11px] font-medium">Грамматика / Лексика</span>
+                        </div>
+                        <p class="text-sm text-slate-300 leading-relaxed mb-4">
+                            Конструктор интерактивных упражнений: «Классификация», «Найди пару», «Заполни пропуски», «Хронологическая линейка» и кроссворды с мгновенной самопроверкой.
+                        </p>
+                        <div class="bg-slate-900/60 rounded-xl p-3.5 text-xs text-slate-300 space-y-1.5 border border-slate-700/50">
+                            <p class="font-semibold text-amber-300">Методическое применение:</p>
+                            <p>• Отработка времён глагола (Past Simple vs Present Perfect).</p>
+                            <p>• Страноведческие викторины о Великобритании и США.</p>
+                        </div>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-slate-700/60 flex items-center justify-between text-xs">
+                        <span class="text-slate-400">Этап: Тренировка и самоконтроль</span>
+                        <a href="https://learningapps.org" target="_blank" rel="noopener noreferrer" class="text-amber-400 hover:text-amber-300 font-semibold inline-flex items-center gap-1">
+                            Перейти <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 3. Wordwall -->
+                <div class="platform-card bg-slate-800/80 border border-slate-700/80 rounded-2xl p-6 flex flex-col justify-between card-hover" data-category="grammar vocab">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-11 h-11 rounded-xl bg-sky-500/20 border border-sky-400/30 text-sky-300 flex items-center justify-center font-bold text-lg">W</div>
+                                <div>
+                                    <h3 class="text-lg font-bold text-white">Wordwall</h3>
+                                    <span class="text-xs text-sky-300">Динамичные мини-игры</span>
+                                </div>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-md bg-sky-500/20 text-sky-200 text-[11px] font-medium">Грамматика и игры</span>
+                        </div>
+                        <p class="text-sm text-slate-300 leading-relaxed mb-4">
+                            Универсальный сервис, позволяющий одним кликом менять шаблон задания: «Колесо фортуны», «Случайные карты», «Лабиринт», «Анаграммы» и «Открой коробку».
+                        </p>
+                        <div class="bg-slate-900/60 rounded-xl p-3.5 text-xs text-slate-300 space-y-1.5 border border-slate-700/50">
+                            <p class="font-semibold text-amber-300">Методическое применение:</p>
+                            <p>• Речевая разминка (Warm-up) с «Колесом вопросов».</p>
+                            <p>• Быстрая фронтальная работа на интерактивной доске.</p>
+                        </div>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-slate-700/60 flex items-center justify-between text-xs">
+                        <span class="text-slate-400">Этап: Warm-up и активизация речи</span>
+                        <a href="https://wordwall.net" target="_blank" rel="noopener noreferrer" class="text-amber-400 hover:text-amber-300 font-semibold inline-flex items-center gap-1">
+                            Перейти <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 4. Взнания (Vznaniya) -->
+                <div class="platform-card bg-slate-800/80 border border-slate-700/80 rounded-2xl p-6 flex flex-col justify-between card-hover" data-category="vocab grammar">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-11 h-11 rounded-xl bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 flex items-center justify-center font-bold text-lg">ВЗ</div>
+                                <div>
+                                    <h3 class="text-lg font-bold text-white">Взнания (Vznaniya)</h3>
+                                    <span class="text-xs text-emerald-300">Российская EdTech-платформа</span>
+                                </div>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-md bg-emerald-500/20 text-emerald-200 text-[11px] font-medium">Лексика / Контроль</span>
+                        </div>
+                        <p class="text-sm text-slate-300 leading-relaxed mb-4">
+                            Отечественная интерактивная платформа для учителей иностранных языков с 12 механиками заучивания слов, интерактивными рабочими листами и автопроверкой.
+                        </p>
+                        <div class="bg-slate-900/60 rounded-xl p-3.5 text-xs text-slate-300 space-y-1.5 border border-slate-700/50">
+                            <p class="font-semibold text-amber-300">Методическое применение:</p>
+                            <p>• Интерактивные домашние задания с аналитикой ошибок.</p>
+                            <p>• Проведение лексических диктантов в игровой форме.</p>
+                        </div>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-slate-700/60 flex items-center justify-between text-xs">
+                        <span class="text-slate-400">Этап: Домашняя работа и мониторинг</span>
+                        <a href="https://vznaniya.ru" target="_blank" rel="noopener noreferrer" class="text-amber-400 hover:text-amber-300 font-semibold inline-flex items-center gap-1">
+                            Перейти <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 5. Miro / Padlet -->
+                <div class="platform-card bg-slate-800/80 border border-slate-700/80 rounded-2xl p-6 flex flex-col justify-between card-hover" data-category="collab">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-11 h-11 rounded-xl bg-amber-500/20 border border-amber-400/30 text-amber-300 flex items-center justify-center font-bold text-lg">M</div>
+                                <div>
+                                    <h3 class="text-lg font-bold text-white">Miro & Padlet</h3>
+                                    <span class="text-xs text-amber-300">Виртуальные онлайн-доски</span>
+                                </div>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-md bg-amber-500/20 text-amber-200 text-[11px] font-medium">Видео и доски</span>
+                        </div>
+                        <p class="text-sm text-slate-300 leading-relaxed mb-4">
+                            Бесконечные интерактивные пространства для командной работы, мозгового штурма (Brainstorming), создания интеллект-карт и рефлексии в конце урока.
+                        </p>
+                        <div class="bg-slate-900/60 rounded-xl p-3.5 text-xs text-slate-300 space-y-1.5 border border-slate-700/50">
+                            <p class="font-semibold text-amber-300">Методическое применение:</p>
+                            <p>• Составление кластеров по темам (Ecology, Travelling).</p>
+                            <p>• Стена обратной связи и мини-эссе учащихся.</p>
+                        </div>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-slate-700/60 flex items-center justify-between text-xs">
+                        <span class="text-slate-400">Этап: Проектная работа и рефлексия</span>
+                        <a href="https://miro.com" target="_blank" rel="noopener noreferrer" class="text-amber-400 hover:text-amber-300 font-semibold inline-flex items-center gap-1">
+                            Перейти <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 6. Edpuzzle / ESL Video -->
+                <div class="platform-card bg-slate-800/80 border border-slate-700/80 rounded-2xl p-6 flex flex-col justify-between card-hover" data-category="collab">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-11 h-11 rounded-xl bg-purple-500/20 border border-purple-400/30 text-purple-300 flex items-center justify-center font-bold text-lg">EP</div>
+                                <div>
+                                    <h3 class="text-lg font-bold text-white">Edpuzzle & ESL Video</h3>
+                                    <span class="text-xs text-purple-300">Интерактивное видео и аудирование</span>
+                                </div>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-md bg-purple-500/20 text-purple-200 text-[11px] font-medium">Видео и доски</span>
+                        </div>
+                        <p class="text-sm text-slate-300 leading-relaxed mb-4">
+                            Платформы для превращения аутентичных видеороликов в интерактивные уроки аудирования со встроенными вопросами-паузами на понимание речи.
+                        </p>
+                        <div class="bg-slate-900/60 rounded-xl p-3.5 text-xs text-slate-300 space-y-1.5 border border-slate-700/50">
+                            <p class="font-semibold text-amber-300">Методическое применение:</p>
+                            <p>• Развитие навыков аудирования в формате ОГЭ/ЕГЭ.</p>
+                            <p>• Знакомство с живой разговорной речью носителей.</p>
+                        </div>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-slate-700/60 flex items-center justify-between text-xs">
+                        <span class="text-slate-400">Этап: Аудирование и дискуссия</span>
+                        <a href="https://edpuzzle.com" target="_blank" rel="noopener noreferrer" class="text-amber-400 hover:text-amber-300 font-semibold inline-flex items-center gap-1">
+                            Перейти <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ИНТЕРАКТИВНЫЙ МИНИ-ТРЕНАЖЁР (ДЕМОНСТРАЦИЯ МЕТОДИКИ НА САЙТЕ) -->
+            <div class="mt-14 bg-gradient-to-r from-brand-800/80 via-slate-800 to-indigo-900/80 border border-brand-500/30 rounded-3xl p-6 sm:p-8 lg:p-10">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-5 space-y-3">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/15 text-amber-300 text-xs font-semibold">
+                            <i data-lucide="play-circle" class="w-4 h-4"></i>
+                            Интерактивное демо урока
+                        </span>
+                        <h3 class="font-serif text-2xl font-bold text-white">Фрагмент цифрового урока в действии</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            Нажмите на флеш-карточку (аналог <strong>Quizlet</strong>), чтобы увидеть перевод и пример употребления идиомы, или переключите на следующую карточку.
+                        </p>
+                        <div class="flex items-center gap-3 pt-2">
+                            <button onclick="prevCard()" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold transition-colors">
+                                ← Назад
+                            </button>
+                            <span id="card-counter" class="text-xs font-medium text-slate-300">1 / 3</span>
+                            <button onclick="nextCard()" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-semibold transition-colors">
+                                Следующая →
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7">
+                        <div onclick="flipCard()" class="perspective cursor-pointer select-none">
+                            <div id="flashcard-inner" class="relative w-full h-52 sm:h-56 preserve-3d">
+                                <!-- Лицевая сторона -->
+                                <div class="absolute inset-0 backface-hidden bg-white text-slate-900 rounded-2xl p-6 sm:p-8 shadow-xl flex flex-col items-center justify-center text-center border-2 border-brand-200">
+                                    <span class="text-xs font-bold uppercase tracking-widest text-brand-600 mb-2">English Idiom • Click to flip</span>
+                                    <p id="card-front-word" class="font-serif text-2xl sm:text-3xl font-bold text-slate-900">Break a leg!</p>
+                                    <p id="card-front-phonetic" class="text-sm text-slate-500 mt-2">/breɪk ə leɡ/</p>
+                                </div>
+                                <!-- Обратная сторона -->
+                                <div class="absolute inset-0 backface-hidden rotate-y-180 bg-brand-50 text-slate-900 rounded-2xl p-6 sm:p-8 shadow-xl flex flex-col items-center justify-center text-center border-2 border-amber-400">
+                                    <span class="text-xs font-bold uppercase tracking-widest text-amber-700 mb-2">Значение и контекст</span>
+                                    <p id="card-back-meaning" class="text-xl sm:text-2xl font-bold text-slate-900">Ни пуха ни пера! (Удачи!)</p>
+                                    <p id="card-back-example" class="text-sm text-slate-600 italic mt-2 max-w-md">«You’re going to be amazing in the school play tonight — break a leg!»</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- РАЗДЕЛ 5: ПЕРСПЕКТИВЫ ПЕДАГОГИЧЕСКОЙ ДЕЯТЕЛЬНОСТИ -->
+    <section id="perspectives" class="py-16 md:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-12">
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full">Вектор развития</span>
+            <h2 class="font-serif text-2xl sm:text-3xl md:text-4xl font-bold text-slate-900 mt-3">Перспективы педагогической деятельности</h2>
+            <p class="text-slate-600 mt-3 text-sm sm:text-base">
+                Стратегические цели профессионального роста и развития цифровой образовательной среды на уроках английского языка в МБОУ СОШ № 49 г. Хабаровска.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Шаг 1 -->
+            <div class="relative bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm card-hover">
+                <div class="w-10 h-10 rounded-full bg-brand-600 text-white font-bold text-sm flex items-center justify-center mb-4 shadow-md shadow-brand-600/20">01</div>
+                <h3 data-editable="true" class="text-base sm:text-lg font-bold text-slate-900 mb-2">Авторский банк цифровых модулей</h3>
+                <p data-editable="true" class="text-sm text-slate-600 leading-relaxed">
+                    Создание систематизированной базы интерактивных заданий в Wordwall, Quizlet и Взнания ко всем разделам школьного УМК для 5–9 классов.
+                </p>
+            </div>
+
+            <!-- Шаг 2 -->
+            <div class="relative bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm card-hover">
+                <div class="w-10 h-10 rounded-full bg-brand-600 text-white font-bold text-sm flex items-center justify-center mb-4 shadow-md shadow-brand-600/20">02</div>
+                <h3 data-editable="true" class="text-base sm:text-lg font-bold text-slate-900 mb-2">Интеграция ИИ-инструментов</h3>
+                <p data-editable="true" class="text-sm text-slate-600 leading-relaxed">
+                    Внедрение нейросетевых помощников для генерации разноуровневых текстов для чтения, диалоговых тренажёров и персонализации обучения.
+                </p>
+            </div>
+
+            <!-- Шаг 3 -->
+            <div class="relative bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm card-hover">
+                <div class="w-10 h-10 rounded-full bg-brand-600 text-white font-bold text-sm flex items-center justify-center mb-4 shadow-md shadow-brand-600/20">03</div>
+                <h3 data-editable="true" class="text-base sm:text-lg font-bold text-slate-900 mb-2">Школьный Speaking Club</h3>
+                <p data-editable="true" class="text-sm text-slate-600 leading-relaxed">
+                    Организация внеурочного разговорного клуба и интерактивных языковых квестов на базе МБОУ СОШ № 49 для преодоления языкового барьера.
+                </p>
+            </div>
+
+            <!-- Шаг 4 -->
+            <div class="relative bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm card-hover">
+                <div class="w-10 h-10 rounded-full bg-amber-500 text-slate-950 font-bold text-sm flex items-center justify-center mb-4 shadow-md shadow-amber-500/20">04</div>
+                <h3 data-editable="true" class="text-base sm:text-lg font-bold text-slate-900 mb-2">Трансляция опыта в регионе</h3>
+                <p data-editable="true" class="text-sm text-slate-600 leading-relaxed">
+                    Проведение мастер-классов на городских и краевых методических объединениях учителей иностранного языка Хабаровского края.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ФУТЕР И КОНТАКТЫ -->
+    <footer id="contacts" class="bg-slate-900 text-slate-300 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-slate-800">
+                <div class="md:col-span-5 space-y-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-brand-600 text-white flex items-center justify-center font-serif font-bold text-lg">
+                            СН
+                        </div>
+                        <div>
+                            <p data-editable="true" class="text-base font-bold text-white">Новохацкая Софья Константиновна</p>
+                            <p class="text-xs text-slate-400">Учитель английского языка</p>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-400 leading-relaxed pt-1">
+                        Персональный образовательный веб-ресурс создан для представления педагогического портфолио, методических находок и цифровых образовательных инструментов.
+                    </p>
+                </div>
+
+                <div class="md:col-span-4 space-y-2.5 text-sm">
+                    <h4 class="font-bold text-white uppercase tracking-wider text-xs mb-3">Образовательная организация</h4>
+                    <p class="flex items-start gap-2.5">
+                        <i data-lucide="building-2" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5"></i>
+                        <span data-editable="true">МБОУ «СОШ № 49 имени Героев-даманцев» г. Хабаровска</span>
+                    </p>
+                    <p class="flex items-start gap-2.5">
+                        <i data-lucide="graduation-cap" class="w-4 h-4 text-brand-400 shrink-0 mt-0.5"></i>
+                        <span data-editable="true">Тихоокеанский государственный университет (ТОГУ)</span>
+                    </p>
+                </div>
+
+                <div class="md:col-span-3 space-y-2.5 text-sm">
+                    <h4 class="font-bold text-white uppercase tracking-wider text-xs mb-3">Обратная связь</h4>
+                    <p class="flex items-center gap-2.5">
+                        <i data-lucide="mail" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+                        <span data-editable="true">s.novokhatskaya@edu-khv.ru</span>
+                    </p>
+                    <p class="flex items-center gap-2.5">
+                        <i data-lucide="map-pin" class="w-4 h-4 text-rose-400 shrink-0"></i>
+                        <span>г. Хабаровск, Россия</span>
+                    </p>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+                <p>© <span id="current-year">2026</span> Новохацкая Софья Константиновна. Портфолио учителя английского языка.</p>
+                <p>Разработано с использованием современных веб-технологий для образования</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Инициализация иконок Lucide
+        lucide.createIcons();
+
+        // Установка актуального года
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // --- МОБИЛЬНОЕ МЕНЮ ---
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // --- СИСТЕМА УВЕДОМЛЕНИЙ ---
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-message');
+            toastMsg.textContent = message;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3000);
+        }
+
+        // --- РЕЖИМ РЕДАКТИРОВАНИЯ ТЕКСТА ПРЯМО НА СТРАНИЦЕ ---
+        let isEditMode = false;
+        const STORAGE_KEY = 'novokhatskaya_portfolio_edits_v1';
+
+        // Сохраняем исходные тексты для возможности сброса
+        const editableElements = document.querySelectorAll('[data-editable="true"]');
+        const initialTexts = Array.from(editableElements).map(el => el.innerHTML);
+
+        // Загрузка сохранённых правок из localStorage при открытии
+        function loadSavedEdits() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    editableElements.forEach((el, index) => {
+                        if (parsed[index] !== undefined) {
+                            el.innerHTML = parsed[index];
+                        }
+                    });
+                    document.getElementById('reset-data-btn').classList.remove('hidden');
+                }
+            } catch (e) {
+                console.warn('Не удалось загрузить сохранения:', e);
+            }
+        }
+
+        // Сохранение правок
+        function saveEdits() {
+            try {
+                const currentData = Array.from(editableElements).map(el => el.innerHTML);
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(currentData));
+                document.getElementById('reset-data-btn').classList.remove('hidden');
+            } catch (e) {
+                console.warn('Не удалось сохранить изменения:', e);
+            }
+        }
+
+        // Переключение режима правки
+        function toggleEditMode() {
+            isEditMode = !isEditMode;
+            const body = document.body;
+            const btn = document.getElementById('toggle-edit-btn');
+            const btnText = document.getElementById('edit-btn-text');
+            const banner = document.getElementById('edit-banner');
+
+            if (isEditMode) {
+                body.classList.add('edit-mode');
+                banner.classList.remove('hidden');
+                btn.classList.remove('bg-brand-50', 'text-brand-700', 'border-brand-200');
+                btn.classList.add('bg-emerald-600', 'text-white', 'border-emerald-600');
+                btnText.textContent = 'Готово';
+
+                editableElements.forEach(el => {
+                    el.setAttribute('contenteditable', 'true');
+                });
+                showToast('Режим правки включён. Кликните по любому тексту.');
+            } else {
+                body.classList.remove('edit-mode');
+                banner.classList.add('hidden');
+                btn.classList.add('bg-brand-50', 'text-brand-700', 'border-brand-200');
+                btn.classList.remove('bg-emerald-600', 'text-white', 'border-emerald-600');
+                btnText.textContent = 'Режим правки';
+
+                editableElements.forEach(el => {
+                    el.removeAttribute('contenteditable');
+                });
+                saveEdits();
+                showToast('Все изменения сохранены!');
+            }
+        }
+
+        // Автосохранение при потере фокуса редактируемым элементом
+        editableElements.forEach(el => {
+            el.addEventListener('blur', () => {
+                if (isEditMode) {
+                    saveEdits();
+                }
+            });
+        });
+
+        // Сброс изменений к исходным
+        function resetEdits() {
+            localStorage.removeItem(STORAGE_KEY);
+            editableElements.forEach((el, index) => {
+                el.innerHTML = initialTexts[index];
+            });
+            document.getElementById('reset-data-btn').classList.add('hidden');
+            showToast('Исходный текст восстановлен');
+        }
+
+        // --- ФИЛЬТРАЦИЯ ЦИФРОВЫХ ПЛАТФОРМ ---
+        function filterPlatforms(category) {
+            const cards = document.querySelectorAll('.platform-card');
+            const buttons = document.querySelectorAll('.filter-btn');
+
+            buttons.forEach(btn => {
+                if (btn.dataset.filter === category) {
+                    btn.classList.remove('bg-white/10', 'text-slate-300');
+                    btn.classList.add('bg-brand-600', 'text-white');
+                } else {
+                    btn.classList.add('bg-white/10', 'text-slate-300');
+                    btn.classList.remove('bg-brand-600', 'text-white');
+                }
+            });
+
+            cards.forEach(card => {
+                const categories = card.dataset.category.split(' ');
+                if (category === 'all' || categories.includes(category)) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // --- ИНТЕРАКТИВНЫЕ ФЛЕШ-КАРТОЧКИ (ДЕМО УРОКА) ---
+        const flashcards = [
+            {
+                word: 'Break a leg!',
+                phonetic: '/breɪk ə leɡ/',
+                meaning: 'Ни пуха ни пера! (Удачи!)',
+                example: '«You’re going to be amazing in the school play tonight — break a leg!»'
+            },
+            {
+                word: 'A piece of cake',
+                phonetic: '/ə piːs əv keɪk/',
+                meaning: 'Проще простого, пустяковое дело',
+                example: '«The English grammar test was a piece of cake because we practiced on Wordwall.»'
+            },
+            {
+                word: 'Hit the books',
+                phonetic: '/hɪt ðə bʊks/',
+                meaning: 'Засесть за учёбу, усердно заниматься',
+                example: '«I have an exam tomorrow, so I really need to hit the books tonight.»'
+            }
+        ];
+
+        let currentCardIndex = 0;
+        let isCardFlipped = false;
+
+        function flipCard() {
+            const inner = document.getElementById('flashcard-inner');
+            isCardFlipped = !isCardFlipped;
+            if (isCardFlipped) {
+                inner.classList.add('rotate-y-180');
+            } else {
+                inner.classList.remove('rotate-y-180');
+            }
+        }
+
+        function updateCardContent() {
+            const inner = document.getElementById('flashcard-inner');
+            isCardFlipped = false;
+            inner.classList.remove('rotate-y-180');
+
+            setTimeout(() => {
+                const card = flashcards[currentCardIndex];
+                document.getElementById('card-front-word').textContent = card.word;
+                document.getElementById('card-front-phonetic').textContent = card.phonetic;
+                document.getElementById('card-back-meaning').textContent = card.meaning;
+                document.getElementById('card-back-example').textContent = card.example;
+                document.getElementById('card-counter').textContent = `${currentCardIndex + 1} / ${flashcards.length}`;
+            }, 150);
+        }
+
+        function nextCard() {
+            currentCardIndex = (currentCardIndex + 1) % flashcards.length;
+            updateCardContent();
+        }
+
+        function prevCard() {
+            currentCardIndex = (currentCardIndex - 1 + flashcards.length) % flashcards.length;
+            updateCardContent();
+        }
+
+        // Инициализация при загрузке
+        window.addEventListener('DOMContentLoaded', () => {
+            loadSavedEdits();
+        });
+    </script>
+</body>
+</html>
+```
